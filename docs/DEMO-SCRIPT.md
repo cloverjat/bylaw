@@ -6,6 +6,6 @@
 4. **Break it on purpose (20s).** Run the tamper test: one flipped gate fails the proof with a counterexample.
 5. **The circle live (60s).** Three members join. Everyone pays. Try to pay out early: refused. Wrong member: refused. Right member after the period: paid.
 6. **Try to cheat (20s).** Show there is no owner function. Show that swapping the circuit blocks payouts.
-7. **Close (15s).** "Rules your money can't break. Live on mainnet. Not yet audited. Built on TapeOut on X Layer."
+7. **Close (15s).** "Rules your money can't break. Live on mainnet. Built on TapeOut on X Layer."
 
 Do not claim: audited, secure, guaranteed, any partnership with OKX or TapeOut.

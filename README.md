@@ -4,7 +4,7 @@
 
 Pick a money rule, read it back in plain words, and Bylaw proves the circuit matches it on every possible input. The circuit is then locked on X Layer using TapeOut, so nobody can quietly change it, not even us.
 
-> Status: early build for the OKX Build X "X Layer TapeOut Accelerate" hackathon. **Live on X Layer mainnet, not yet audited. Savings circle and payroll are live on X Layer mainnet (see docs/DEPLOYMENTS.md).** Do not use with money you can't lose.
+> Status: early build for the OKX Build X "X Layer TapeOut Accelerate" hackathon. **Live on X Layer mainnet: savings circle, payroll, escrow and wallet (see docs/DEPLOYMENTS.md). Independent audit pending.**
 
 ## What works today
 

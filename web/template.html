@@ -99,7 +99,7 @@ footer{padding:20px 0 40px}
 <h2>Rules your money <span>can't break.</span></h2>
 <p>Money rules that live on the blockchain. You read them in plain words, they are checked against every case, and then nobody can change them.</p>
 <div class="sbtns"><button class="go" id="splash_go">Enter Bylaw</button><a class="rd" id="splash_rd" href="https://github.com/cloverjat/bylaw/blob/main/docs/LITEPAPER.md" target="_blank" rel="noopener">Read the rules</a></div>
-<p class="disc">Live on X Layer mainnet. Not yet audited. Use only money you can afford to lose.</p>
+<p class="disc">Live on X Layer mainnet. Open source and verified on-chain. Audit pending.</p>
 <p class="disc">Built on X Layer</p>
 </div></div></div>
 <nav><div class="wrap"><div class="logo">By<span>law</span></div>
@@ -145,7 +145,7 @@ footer{padding:20px 0 40px}
 <div class="card ex"><details><summary>Bylaw Wallet</summary><p>A wallet with rules you set yourself: a daily spending cap, confirmation above a certain amount, and a trusted list of recipients. New recipients wait before they can receive large payments, so a stolen key cannot empty it in one go. Fee: 0.1% on sends.</p><a class="cta3 sm" data-view="wallet" href="#walCreate">Open Bylaw Wallet &rarr;</a></details></div>
 <div class="card ex"><details><summary>Rule Lab</summary><p>See how a rule is built from tiny logic gates, test it against every possible case, and read the same rule in plain words. This is the place to learn how Bylaw works.</p><a class="cta3 sm" data-view="lab" href="#tpl">Open Rule Lab &rarr;</a></details></div>
 <h2>Questions people ask</h2>
-<div class="card ex"><details><summary>Is my money safe?</summary><p>Your money sits in a contract on X Layer, not with us. The rule is locked and is checked again on every payment. Bylaw is live on X Layer mainnet but not yet audited, so start with a small amount.</p></details></div>
+<div class="card ex"><details><summary>Is my money safe?</summary><p>Your money sits in a contract on X Layer, not with us. The rule is locked and is checked again on every payment. Bylaw is live on X Layer mainnet. There are no admin keys, no pause switch and no upgrades, and the source is public and verified. An independent audit is still to come.</p></details></div>
 <div class="card ex"><details><summary>Who holds the money?</summary><p>The contract does. Nobody at Bylaw can move it, pause it or change the rule. The organizer of a circle cannot take the pot either.</p></details></div>
 <div class="card ex"><details><summary>Can a rule be changed after it is created?</summary><p>No. Once a rule is locked, nobody can edit it. If something needs to change, you create a new one.</p></details></div>
 <div class="card ex"><details><summary>What does it cost?</summary><p>Circles, payroll and escrow take a 1% fee. Wallet sends take 0.1%. You also pay a small network fee in OKB each time something is recorded on X Layer.</p></details></div>
@@ -299,7 +299,7 @@ footer{padding:20px 0 40px}
 <div class="card" id="walCreate">
 <div class="prog" id="wc_prog"><span class="on">1. Fill it in</span><span>2. Review</span><span>3. Confirm in your wallet</span></div>
 
-<p class="note">A wallet that holds USDC and only sends it when a public rule says yes. Even if your key is stolen, it can only do what the rule allows. You choose the rule once and it is locked. Live on mainnet, not yet audited: start with a small amount.</p>
+<p class="note">A wallet that holds USDC and only sends it when a public rule says yes. Even if your key is stolen, it can only do what the rule allows. You choose the rule once and it is locked. Live on X Layer mainnet. Audit pending.</p>
 <label>Wallet name<input id="wc_name" placeholder="e.g. Team spending"></label>
 <label>Rule<select id="wc_kind"></select></label>
 <label>How big is one step?<select id="wc_unit"><option value="1" selected>1 USDC</option><option value="5">5 USDC</option><option value="10">10 USDC</option><option value="100">100 USDC</option></select></label>
@@ -329,7 +329,7 @@ footer{padding:20px 0 40px}
 <div class="card dev-only"><b>Developer notes</b>
 <div class="kv" style="margin-top:8px"><b>Chain</b><span>X Layer, id 196</span><b>Processor</b><span>0x526b96238cc418d909005e2e2d79e327da4bd0f7 (TapeOut My 4004 #29)</span><b>Circuits</b><span>#6 circle (58 NAND), #7 payroll, #8 confirm-above, #9 trusted-or-small, #10 daily cap (wallet rules)</span><b>Circle</b><span>BylawCircle: ownerless, stores keccak256(netlist), rechecks on every payout, fee fixed at creation (max 1%)</span><b>Source</b><span><a href="https://github.com/cloverjat/bylaw">github.com/cloverjat/bylaw</a></span></div></div>
 
-<footer><p class="note">Live on X Layer mainnet. Not yet audited. Use only money you can afford to lose. Not affiliated with OKX or TapeOut. The proof shows the circuit matches the rule you read; it cannot tell whether the rule is what you meant. Everything on a circle is public on the blockchain. Questions or problems: <a href="https://x.com/Bylawbuild" target="_blank" rel="noopener">@Bylawbuild on X</a>. <a href="https://github.com/cloverjat/bylaw/blob/main/docs/FEES.md" target="_blank" rel="noopener">Fees</a>.</p></footer>
+<footer><p class="note">Live on X Layer mainnet. Open source and verified on-chain. Audit pending. Not affiliated with OKX or TapeOut. The proof shows the circuit matches the rule you read; it cannot tell whether the rule is what you meant. Everything on a circle is public on the blockchain. Questions or problems: <a href="https://x.com/Bylawbuild" target="_blank" rel="noopener">@Bylawbuild on X</a>. <a href="https://github.com/cloverjat/bylaw/blob/main/docs/FEES.md" target="_blank" rel="noopener">Fees</a>.</p></footer>
 </div>
 <script>/*APP*/</script>
 </body></html>
