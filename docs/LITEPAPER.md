@@ -19,7 +19,7 @@ A money rule should be as readable as a sentence, provably correct, and impossib
 The rule is data anyone can read and re-run for free. It is proven on all inputs, reusable by any contract, and cannot be upgraded behind your back. Normal contract code can do none of these cheaply.
 
 ## What is honest about v1
-Experimental and unaudited. Amounts are small whole units because exhaustive proof only scales to about 24 input pins. TapeOut is itself unaudited and owner-upgradeable, so Bylaw checks the circuit hash on every use. Order of payouts is fixed by the member list.
+Live on X Layer mainnet; not yet audited. Amounts are small whole units because exhaustive proof only scales to about 24 input pins. TapeOut is itself unaudited and owner-upgradeable, so Bylaw checks the circuit hash on every use. Order of payouts is fixed by the member list.
 
 ## Fees
 
