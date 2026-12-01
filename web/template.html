@@ -91,7 +91,7 @@ footer{padding:20px 0 40px}
 .vhide{display:none!important}
 @media(min-width:900px){body.hasside .wrap,body.hasside .hero .wrap{margin-left:max(230px,calc(50vw - 430px + 105px))}body.hasside nav .wrap{margin-left:auto;margin-right:auto}}
 @media(max-width:899px){.side{position:sticky;top:49px;width:auto;bottom:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);background:rgba(7,18,13,.92);backdrop-filter:blur(8px)}.side a{margin:0;white-space:nowrap;padding:8px 12px}}
-</style></head><body>
+.role{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:10px 0 14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:rgba(34,224,122,.08)}.role b{flex:1 1 100%}.role .r_addr{font-weight:700;color:var(--mint)}.role .r_hint,.role .r_none{flex:1 1 100%;font-size:14px;color:var(--mut)}.role .r_btns{display:flex;gap:8px}.secth{margin:18px 0 6px;font-size:17px}.warnbox{border:2px solid #e0a43a;border-radius:12px;padding:10px 12px;color:#ffd58a}</style></head><body>
 <div class="splash" id="splash"><button class="langbtn slang" data-lang-btn>中文</button><div class="box">
 <div class="slogo">By<span>law</span></div>
 <div class="load"><i></i></div>
@@ -189,6 +189,7 @@ footer{padding:20px 0 40px}
 <div class="prog" id="cn_prog"><span class="on">1. Fill it in</span><span>2. Review</span><span>3. Confirm in your wallet</span></div>
 
 <p class="note">Set it up once, in plain words. After you create it, nobody can change it, not even you.</p>
+<div class="role" data-role="circle"><b>Creating wallet</b><span class="r_addr"></span><span class="r_none">Not connected yet. You can fill in the form first and connect before you create.</span><span class="r_hint">This wallet only pays the network gas to create the circle. It is a member only if you list it below.</span><span class="r_btns"><button type="button" class="ghost r_conn">Connect wallet</button><button type="button" class="ghost r_sw" hidden>Switch account</button></span></div>
 <label>Circle name<input id="cn_name" placeholder="e.g. Family savings"></label>
 <div id="cn_rows"></div>
 <p><button class="ghost" id="cn_add">+ Add a member</button></p>
@@ -220,11 +221,15 @@ footer{padding:20px 0 40px}
 <div class="prog" id="py_prog"><span class="on">1. Fill it in</span><span>2. Review</span><span>3. Confirm in your wallet</span></div>
 
 <p class="note">Set it once, then it is locked. Choose your workers, what each is paid per cycle, how often, and for how many cycles. You put in the full amount one time. Each worker's pay is released at the end of each cycle by a public rule. Nobody can change it, not even you. Anything the workers never claim can come back to you only 90 days after the last cycle.</p>
-<label>Payroll name<input id="py_name" placeholder="e.g. Studio team, November"></label>
+<h3 class="secth">1. The organization (pays the money)</h3>
+<div class="role" data-role="payroll"><b>Paying wallet (the organization)</b><span class="r_addr"></span><span class="r_none">Not connected yet. You can fill in the form first and connect before you create.</span><span class="r_hint">This wallet puts in the money and is the employer. It is not a worker unless you also add it below.</span><span class="r_btns"><button type="button" class="ghost r_conn">Connect wallet</button><button type="button" class="ghost r_sw" hidden>Switch account</button></span></div>
+<label>Organization or payroll name<input id="py_name" placeholder="e.g. Studio team, November"></label>
+<h3 class="secth">2. The workers (get paid)</h3>
 <div id="py_rows"></div>
 <p><button class="ghost" id="py_add">+ Add a worker</button></p>
 <label>How long is each pay cycle?<span style="display:flex;gap:8px"><input id="py_per" type="number" min="1" value="7" style="flex:1"><select id="py_unit" style="flex:1"><option value="60">minutes</option><option value="3600">hours</option><option value="86400" selected>days</option></select></span></label>
 <label>How many cycles? (1 to 15)<input id="py_cyc" type="number" min="1" max="15" value="4"></label>
+<p class="note warnbox" id="py_warn" hidden>One of your workers uses the same wallet as the paying wallet, so you would be paying yourself. Check the addresses.</p>
 <p class="bad" id="py_err"></p>
 <button class="cta" id="py_review">Review my payroll</button>
 <div id="py_sum" hidden>
@@ -251,6 +256,7 @@ footer{padding:20px 0 40px}
 </div>
 <div class="card" id="escCreate">
 <p class="note">For paying a creator, hiring someone or buying something. The buyer locks the full amount once, and it is paid out in installments by a public rule: when the buyer approves each one, or automatically when it is due. Nobody can take the money back, and the buyer can hold one installment at a time if a referee was named.</p>
+<div class="role" data-role="escrow"><b>Buyer wallet (you, the one who pays)</b><span class="r_addr"></span><span class="r_none">Not connected yet. You can fill in the form first and connect before you create.</span><span class="r_hint">This wallet locks the money. The seller is the other wallet you enter below.</span><span class="r_btns"><button type="button" class="ghost r_conn">Connect wallet</button><button type="button" class="ghost r_sw" hidden>Switch account</button></span></div>
 <label>Deal name<input id="ec_name" placeholder="e.g. Three videos for Project X"></label>
 <label>Seller's wallet address (the person who gets paid)<input id="ec_seller" placeholder="0x..."></label>
 <label>Amount for each payment (USDC)<input id="ec_amt" type="number" min="0" step="0.01" value="100"></label>
@@ -300,6 +306,7 @@ footer{padding:20px 0 40px}
 <div class="prog" id="wc_prog"><span class="on">1. Fill it in</span><span>2. Review</span><span>3. Confirm in your wallet</span></div>
 
 <p class="note">A wallet that holds USDC and only sends it when a public rule says yes. Even if your key is stolen, it can only do what the rule allows. You choose the rule once and it is locked. Live on X Layer mainnet. Audit pending.</p>
+<div class="role" data-role="wallet"><b>Owner wallet (you)</b><span class="r_addr"></span><span class="r_none">Not connected yet. You can fill in the form first and connect before you create.</span><span class="r_hint">This wallet will own the new Bylaw Wallet and is the only one that can send from it.</span><span class="r_btns"><button type="button" class="ghost r_conn">Connect wallet</button><button type="button" class="ghost r_sw" hidden>Switch account</button></span></div>
 <label>Wallet name<input id="wc_name" placeholder="e.g. Team spending"></label>
 <label>Rule<select id="wc_kind"></select></label>
 <label>How big is one step?<select id="wc_unit"><option value="1" selected>1 USDC</option><option value="5">5 USDC</option><option value="10">10 USDC</option><option value="100">100 USDC</option></select></label>

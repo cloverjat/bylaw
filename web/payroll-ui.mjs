@@ -1,4 +1,5 @@
 import { connect, short, usdc, waitFor, waitReceipt, deployCircle, EXPLORER } from './circle.mjs';
+import { currentAccount } from './roles.mjs';
 import { remember } from './finder.mjs';
 import { ruleBadge, showBadge } from './official.mjs';
 import { payrollArgs, verifyBox } from './verify.mjs';
@@ -16,7 +17,7 @@ const rows = [];
 function addRow() {
   const d = document.createElement('div');
   d.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:6px 0';
-  d.innerHTML = '<input placeholder="Name" style="flex:1 1 100px"><input placeholder="Wallet address (0x...)" style="flex:3 1 220px"><input type="number" min="0" step="0.01" placeholder="USDC per cycle" style="flex:1 1 100px">';
+  d.innerHTML = '<input placeholder="Worker name" style="flex:1 1 100px"><input placeholder="Worker wallet address (0x...)" style="flex:3 1 220px"><input type="number" min="0" step="0.01" placeholder="USDC per cycle" style="flex:1 1 100px">';
   $('py_rows').appendChild(d); rows.push(d);
 }
 addRow(); addRow();
@@ -27,6 +28,8 @@ const form = () => ({
 });
 $('py_review').addEventListener('click', () => {
   const f = form(), err = validatePayroll(f);
+  const payer = (me || currentAccount() || '').toLowerCase();
+  $('py_warn').hidden = !(payer && f.wallets.some((w) => w.toLowerCase() === payer));
   $('py_err').textContent = err || ''; $('py_sum').hidden = !!err;
   if (err) return;
   const { total, fee } = payrollTotals(f);
@@ -47,7 +50,6 @@ $('py_go').addEventListener('click', async () => {
     remember({ kind: 'payroll', addr: r.contractAddress, name: $('py_name').value.trim() || 'Payroll', names: f.names.join(',') });
     say('py_msg', 'Payroll created. Open this link to fund it (step 2) and share it with your team: ' + link, 'ok');
     history.replaceState(null, '', link); NAMES.splice(0, NAMES.length, ...f.names); await load();
-setInterval(() => { if (!document.hidden) load(); }, 15000);
   } catch (e) { say('py_msg', e.message || String(e), 'bad'); }
 });
 
@@ -99,7 +101,6 @@ $('pv_cta').addEventListener('click', async () => {
     say('pv_msg', 'Sent. Waiting for confirmation...');
     const ok = await waitFor(h);
     await load();
-setInterval(() => { if (!document.hidden) load(); }, 15000);
     say('pv_msg', ok ? 'Done. Confirmed.' : 'The transaction did not confirm.', ok ? 'ok' : 'bad');
   } catch (e) { say('pv_msg', e.message || String(e), 'bad'); }
 });

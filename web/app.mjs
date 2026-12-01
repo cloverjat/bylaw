@@ -52,6 +52,7 @@ import { validate, deployData } from './create.mjs';
 import { initViews } from './views.mjs';
 import { initI18n } from './i18n.mjs';
 import { mountActivity } from './activity.mjs';
+import './roles.mjs';
 import './escrow-ui.mjs';
 import './splash.mjs';
 import { remember, renderFinder } from './finder.mjs';
