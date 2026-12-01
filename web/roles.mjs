@@ -23,6 +23,6 @@ document.addEventListener('click', async (e) => {
   try {
     const w = wallet();
     const a = w && w.request ? await w.request({ method: 'eth_accounts' }) : [];
-    if (a && a[0]) { current = a[0].toLowerCase(); paint(); }
+    if (a && a[0]) { current = a[0].toLowerCase(); paint(); window.dispatchEvent(new CustomEvent('bylaw:account', { detail: current })); }
   } catch {}
 })();
