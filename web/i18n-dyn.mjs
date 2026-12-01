@@ -147,7 +147,7 @@ export const EXACT = {
   'a second person': '第二确认人',
 };
 
-const U = (s) => s.replace(/\bminutes?\b/g, '分钟').replace(/\bhours?\b/g, '小时').replace(/\bdays?\b/g, '天')
+const U = (s) => s.replace(/\bminutes?\b/g, '分钟').replace(/\bhours?\b/g, '小时').replace(/\bdays?\b/g, '天').replace(/\bweeks?\b/g, '周').replace(/\bmonths?\b/g, '个月').replace(/\byears?\b/g, '年')
   .replace(/\bYou, /g, '你，').replace(/\bMember (\d+)\b/g, '成员 $1').replace(/\bWorker (\d+)\b/g, '收款人 $1').replace(/\(you\)/g, '（你）');
 const lim = (x) => `${x}`;
 const OPS = [[/ AND /g, ' 且 '], [/ OR /g, ' 或 '], [/NOT \(/g, '非 ('], [/ differs from /g, ' 不同于 '], [/ equals /g, ' 等于 '], [/ is less than /g, ' 小于 '], [/ is at most /g, ' 不超过 '], [/ is more than /g, ' 大于 '], [/ is at least /g, ' 至少为 '], [/ is on/g, ' 已开启']];
@@ -190,10 +190,10 @@ export const RULES = [
   [/^Release pay: (.+), cycle (\d+) \((.+) USDC\)$/, (m) => `发放工资：${U(m[1])}，第 ${m[2]} 周期（${m[3]} USDC）`],
   [/^Take back unclaimed money: (.+)$/, (m) => `取回未领取的资金：${m[1]}`],
   [/^The next cycle ends (.+)\.$/, (m) => `下一个周期结束于 ${m[1]}。`],
-  [/^Employer (\S+) · total (.+) USDC · (\d+) cycles of (.+) hours ·$/, (m) => `雇主 ${m[1]} · 总额 ${m[2]} USDC · ${m[3]} 个周期，每周期 ${m[4]} 小时 ·`],
+  [/^Employer (\S+) · total (.+) USDC · (\d+) cycles? of (.+) ·$/, (m) => `雇主 ${m[1]} · 总额 ${m[2]} USDC · ${m[3]} 个周期，每周期 ${U(m[4])} ·`],
   [/^(.+) USDC per cycle$/, (m) => `每个周期 ${m[1]} USDC`],
   [/^Worker (\d+)$/, (m) => `收款人 ${m[1]}`], [/^Member (\d+)$/, (m) => `成员 ${m[1]}`],
-  [/^Every (\d+) (\S+), for (\d+) cycles, this payroll pays: (.+)\. You put in (.+) USDC once \(plus a (.+) USDC fee\)\. Pay for each cycle is released at the end of that cycle, only if the public rule says yes\. Nobody can change this, including you\. Whatever the workers never claim can return to you 90 days after the last cycle\.$/s, (m) => `每 ${m[1]} ${U(m[2])}，共 ${m[3]} 个周期，这份工资单支付给：${U(m[4])}。你一次性存入 ${m[5]} USDC（另加 ${m[6]} USDC 费用）。每个周期的工资在该周期结束时发放，而且只有公开规则同意才会发放。任何人都无法修改，包括你。收款人一直没领取的部分，可在最后一个周期结束 90 天后退回给你。`],
+  [/^Every (\d+) (\S+), for (\d+) cycles?, this payroll pays: (.+)\. You put in (.+) USDC once \(plus a (.+) USDC fee\)\. Pay for each cycle is released at the end of that cycle, only if the public rule says yes\. Nobody can change this, including you\. Whatever the workers never claim can return to you 90 days after the last cycle\.$/s, (m) => `每 ${m[1]} ${U(m[2])}，共 ${m[3]} 个周期，这份工资单支付给：${U(m[4])}。你一次性存入 ${m[5]} USDC（另加 ${m[6]} USDC 费用）。每个周期的工资在该周期结束时发放，而且只有公开规则同意才会发放。任何人都无法修改，包括你。收款人一直没领取的部分，可在最后一个周期结束 90 天后退回给你。`],
   // wallet
   [/^This wallet can send at most (.+) USDC a day, in total\. Any payment that would go over is refused, even if the owner's key is stolen\. Amounts are counted in steps of (.+) USDC and rounded up\.$/, (m) => `这个钱包每天总共最多可转出 ${m[1]} USDC。任何会超出的付款都会被拒绝，即使所有者的私钥被盗也一样。金额按每单位 ${m[2]} USDC 计算，向上取整。`],
   [/^A saved recipient becomes trusted after 2 days \(or after the waiting time, if that is longer\) and can be paid any amount\. A brand-new recipient can get at most (.+) USDC, and only after (\d+) hours? have passed since you saved them\. Amounts are counted in steps of (.+) USDC and rounded up\.$/, (m) => `保存的收款人在 2 天后（若等待时间更长，则以等待时间为准）成为可信收款人，可以收到任意金额。全新的收款人最多只能收到 ${m[1]} USDC，而且要在你保存他们 ${m[2]} 小时之后。金额按每单位 ${m[3]} USDC 计算，向上取整。`],

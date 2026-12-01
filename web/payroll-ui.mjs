@@ -1,5 +1,6 @@
 import { connect, short, usdc, waitFor, waitReceipt, deployCircle, EXPLORER } from './circle.mjs';
 import { currentAccount } from './roles.mjs';
+import { humanDuration } from './duration.mjs';
 import { remember } from './finder.mjs';
 import { ruleBadge, showBadge } from './official.mjs';
 import { payrollArgs, verifyBox } from './verify.mjs';
@@ -39,7 +40,7 @@ $('py_review').addEventListener('click', () => {
   if (err) return;
   const { total, fee } = payrollTotals(f);
   const who = f.names.map((n, i) => `${n} ${f.amounts[i]} USDC`).join(', ');
-  $('py_text').textContent = `Every ${$('py_per').value} ${unit()}, for ${f.cycles} cycles, this payroll pays: ${who}. You put in ${usdc(total)} USDC once (plus a ${usdc(fee)} USDC fee). Pay for each cycle is released at the end of that cycle, only if the public rule says yes. Nobody can change this, including you. Whatever the workers never claim can return to you 90 days after the last cycle.`;
+  $('py_text').textContent = `Every ${$('py_per').value} ${unit()}, for ${f.cycles} ${f.cycles === 1 ? 'cycle' : 'cycles'}, this payroll pays: ${who}. You put in ${usdc(total)} USDC once (plus a ${usdc(fee)} USDC fee). Pay for each cycle is released at the end of that cycle, only if the public rule says yes. Nobody can change this, including you. Whatever the workers never claim can return to you 90 days after the last cycle.`;
 });
 $('py_go').addEventListener('click', async () => {
   const f = form(), err = validatePayroll(f);
@@ -93,7 +94,7 @@ async function load() {
   $('pv_cta').textContent = cta.label; $('pv_cta').dataset.act = cta.act; $('pv_cta').disabled = !cta.act; $('pv_help').textContent = cta.help;
   showBadge($('pbadge'), ruleBadge(S, 7, 'payroll'));
   $('pv_kv').innerHTML = verifyBox(payrollArgs(S), 'BylawPayroll.standard-input.json');
-  $('pv_facts').innerHTML = `Employer ${short(S.boss)} · total ${usdc(S.total)} USDC · ${S.cycles} cycles of ${Math.round(S.period / 3600 * 100) / 100} hours · <a href="${EXPLORER}/address/${esc(qs.get('payroll'))}">view on explorer</a>`;
+  $('pv_facts').innerHTML = `Employer ${short(S.boss)} · total ${usdc(S.total)} USDC · ${S.cycles} ${S.cycles === 1 ? 'cycle' : 'cycles'} of ${humanDuration(S.period)} · <a href="${EXPLORER}/address/${esc(qs.get('payroll'))}">view on explorer</a>`;
 }
 $('pv_cta').addEventListener('click', async () => {
   const act = $('pv_cta').dataset.act, c = qs.get('payroll').toLowerCase();
