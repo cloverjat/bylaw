@@ -341,6 +341,8 @@ export const ZH = {
   "That the plain-words sentence matches what you mean. The proof shows the circuit matches the rule you read, but it cannot tell whether the rule is what you meant.": "那句简单的话与你的本意一致。证明只能说明电路与你读到的规则一致，无法判断规则是否符合你的本意。",
   "That the circuit number and processor address match what the contracts use.": "电路编号和处理器地址与合约使用的一致。",
   "Tap one to read the full guide: what it is for, the steps, and what to check. You do not need to leave this page.": "点击任意一项阅读完整指南：用途、步骤和要检查的事项。无需离开本页。",
+  "2 to 15 members. Use the ✕ to remove a row.": "2 到 15 位成员。点击 ✕ 可删除一行。",
+  "1 to 20 workers. Use the ✕ to remove a row.": "1 到 20 位员工。点击 ✕ 可删除一行。",
   // wallet picker
   'Choose your wallet': '选择钱包',
   'Other wallets (WalletConnect)': '其他钱包（WalletConnect）',

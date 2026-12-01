@@ -192,7 +192,7 @@ footer{padding:20px 0 40px}
 <div class="role" data-role="circle"><b>Creating wallet</b><span class="r_addr"></span><span class="r_none">Not connected yet. You can fill in the form first and connect before you create.</span><span class="r_hint">This wallet only pays the network gas to create the circle. It is a member only if you list it below.</span><span class="r_btns"><button type="button" class="ghost r_conn">Connect wallet</button><button type="button" class="ghost r_sw" hidden>Switch account</button></span></div>
 <label>Circle name<input id="cn_name" placeholder="e.g. Family savings"></label>
 <div id="cn_rows"></div>
-<p><button class="ghost" id="cn_add">+ Add a member</button></p>
+<p><button class="ghost" id="cn_add">+ Add a member</button> <small class="note">2 to 15 members. Use the ✕ to remove a row.</small></p>
 <label>How much does each person pay per round? (USDC)<input id="cn_amt" type="number" min="0" step="0.01" value="10"></label>
 <label>How long is each round?<span style="display:flex;gap:8px"><input id="cn_per" type="number" min="1" value="7" style="flex:1"><select id="cn_unit" style="flex:1"><option value="60">minutes</option><option value="3600">hours</option><option value="86400" selected>days</option></select></span></label>
 <p class="bad" id="cn_err"></p>
@@ -226,7 +226,7 @@ footer{padding:20px 0 40px}
 <label>Organization or payroll name<input id="py_name" placeholder="e.g. Studio team, November"></label>
 <h3 class="secth">2. The workers (get paid)</h3>
 <div id="py_rows"></div>
-<p><button class="ghost" id="py_add">+ Add a worker</button></p>
+<p><button class="ghost" id="py_add">+ Add a worker</button> <small class="note">1 to 20 workers. Use the ✕ to remove a row.</small></p>
 <label>How long is each pay cycle?<span style="display:flex;gap:8px"><input id="py_per" type="number" min="1" value="7" style="flex:1"><select id="py_unit" style="flex:1"><option value="60">minutes</option><option value="3600">hours</option><option value="86400" selected>days</option></select></span></label>
 <label>How many cycles? (1 to 15)<input id="py_cyc" type="number" min="1" max="15" value="4"></label>
 <p class="note warnbox" id="py_warn" hidden>One of your workers uses the same wallet as the paying wallet, so you would be paying yourself. Check the addresses.</p>

@@ -53,6 +53,7 @@ import { initViews } from './views.mjs';
 import { initI18n } from './i18n.mjs';
 import { mountActivity } from './activity.mjs';
 import './roles.mjs';
+import './stale.mjs';
 import './escrow-ui.mjs';
 import './splash.mjs';
 import { remember, renderFinder } from './finder.mjs';
@@ -148,12 +149,17 @@ import './wallet-ui.mjs';
 
 // ---- Create a circle ----
 const rows = [];
+const CN_MIN = 2, CN_MAX = 15;
+function refreshRows() { rows.forEach((r) => { r.querySelector('.rm').disabled = rows.length <= CN_MIN; }); $('cn_add').disabled = rows.length >= CN_MAX; }
 function addRow(n = '', wl = '') {
+  if (rows.length >= CN_MAX) return;
   const d = document.createElement('div');
   d.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:6px 0';
-  d.innerHTML = '<input placeholder="Name" style="flex:1 1 110px"><input placeholder="Wallet address (0x...)" style="flex:3 1 240px">';
+  d.innerHTML = '<input placeholder="Name" style="flex:1 1 110px"><input placeholder="Wallet address (0x...)" style="flex:3 1 240px"><button type="button" class="ghost rm" title="Remove this member" aria-label="Remove this member">\u2715</button>';
   d.children[0].value = n; d.children[1].value = wl;
-  $('cn_rows').appendChild(d); rows.push(d);
+  d.querySelector('.rm').addEventListener('click', () => { if (rows.length <= CN_MIN) return; const i = rows.indexOf(d); if (i >= 0) rows.splice(i, 1); const p = d.parentNode; d.remove(); refreshRows(); p.dispatchEvent(new Event('input', { bubbles: true })); });
+  $('cn_rows').appendChild(d); rows.push(d); refreshRows();
+  $('cn_rows').dispatchEvent(new Event('input', { bubbles: true }));
 }
 addRow(); addRow(); addRow();
 $('cn_add').addEventListener('click', () => addRow());

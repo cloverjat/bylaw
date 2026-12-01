@@ -14,11 +14,16 @@ const say = (id, m, c = '') => { $(id).textContent = m; $(id).className = c; };
 
 // ---- create ----
 const rows = [];
+const PY_MIN = 1, PY_MAX = 20;
+function refreshRows() { rows.forEach((r) => { r.querySelector('.rm').disabled = rows.length <= PY_MIN; }); $('py_add').disabled = rows.length >= PY_MAX; }
 function addRow() {
+  if (rows.length >= PY_MAX) return;
   const d = document.createElement('div');
   d.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:6px 0';
-  d.innerHTML = '<input placeholder="Worker name" style="flex:1 1 100px"><input placeholder="Worker wallet address (0x...)" style="flex:3 1 220px"><input type="number" min="0" step="0.01" placeholder="USDC per cycle" style="flex:1 1 100px">';
-  $('py_rows').appendChild(d); rows.push(d);
+  d.innerHTML = '<input placeholder="Worker name" style="flex:1 1 100px"><input placeholder="Worker wallet address (0x...)" style="flex:3 1 220px"><input type="number" min="0" step="0.01" placeholder="USDC per cycle" style="flex:1 1 100px"><button type="button" class="ghost rm" title="Remove this worker" aria-label="Remove this worker">\u2715</button>';
+  d.querySelector('.rm').addEventListener('click', () => { if (rows.length <= PY_MIN) return; const i = rows.indexOf(d); if (i >= 0) rows.splice(i, 1); const p = d.parentNode; d.remove(); refreshRows(); p.dispatchEvent(new Event('input', { bubbles: true })); });
+  $('py_rows').appendChild(d); rows.push(d); refreshRows();
+  $('py_rows').dispatchEvent(new Event('input', { bubbles: true }));
 }
 addRow(); addRow();
 $('py_add').addEventListener('click', addRow);
